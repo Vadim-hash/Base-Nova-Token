@@ -1,11 +1,13 @@
-# Base Nova Token
+# NovaToken (NOVA)
 
-A custom ERC-20 standard implementation deployed on the Base L2 ecosystem. Nova Token features a robust, gas-optimized contract architecture designed for seamless DeFi integration and specialized tokenomic distribution.
+Simple ERC-20 token contract written in Solidity `^0.8.22` for testing on Base.
 
-## Core Features
-* **Standard Compliance:** Fully adheres to the ERC-20 interface, ensuring out-of-the-box compatibility with DEXs, wallets, and bridging protocols.
-* **Controlled Supply Mechanics:** Includes secure minting and burning mechanisms restricted by rigorous access control modifiers.
-* **Gas Efficiency:** Overrides standard transfer logic with optimized storage reads to significantly reduce transaction costs for end-users.
+## What's inside
+- Standard ERC-20 transfers and allowances
+- Token burning (`burn`)
+- Owner-controlled transfer pause (`setPaused`)
+- Batch distribution (`airdropTokens`)
+- Ownership transfer (`transferOwnership`)
 
-## Security Posture
-Developed with Solidity `0.8.37`, utilizing modern compiler optimizations. The contract logic strictly prevents zero-address transfers and protects against overflow vulnerabilities.
+## Notes
+Initial supply is passed to the constructor in whole tokens (18 decimals are applied automatically).
