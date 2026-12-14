@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.22;
+pragma solidity ^0.8.22;
 
 contract NovaToken {
     string public constant name = "Nova Base Network";
@@ -17,6 +17,7 @@ contract NovaToken {
     event Approval(address indexed owner, address indexed spender, uint256 value);
     event TokensBurned(address indexed burner, uint256 amount);
     event PauseStateChanged(bool isPaused);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
 
     modifier onlyOwner() {
         require(msg.sender == owner, "NovaToken: Not authorized");
@@ -70,11 +71,19 @@ contract NovaToken {
         emit PauseStateChanged(paused);
     }
 
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "NovaToken: Zero address");
+        address oldOwner = owner;
+        owner = newOwner;
+        emit OwnershipTransferred(oldOwner, newOwner);
+    }
+
     function airdropTokens(address[] calldata recipients, uint256 amountEach) external onlyOwner {
+        require(recipients.length > 0, "NovaToken: Empty recipients");
         uint256 totalNeeded = recipients.length * amountEach;
         require(_balances[msg.sender] >= totalNeeded, "NovaToken: Balance too low for airdrop");
 
-        for (uint256 i = 0; i < recipients.length; i++) {
+        for (uint256 i = 0; i < recipients.length; ++i) {
             _transfer(msg.sender, recipients[i], amountEach);
         }
     }
